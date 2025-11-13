@@ -7,7 +7,13 @@ export type TGame = {
   rating: number;
   rating_top: number;
   genres: { name: string }[];
-  platforms: { platform: { name: string } }[];
+  parent_platforms: { platform: TPlatform }[];
+};
+
+export type TPlatform = {
+  id: number;
+  name: string;
+  slug: string;
 };
 
 export type TFetchGames = {
