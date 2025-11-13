@@ -2,6 +2,7 @@ import type { TGame } from '@/types';
 import { Card, CardBody, Heading, HStack, Image } from '@chakra-ui/react';
 import PlatformIconList from './platform-icon-list';
 import CriticScore from './critic-score';
+import { getCroppedImageUrl } from '@/services/img-url';
 
 type Props = {
   game: TGame;
@@ -9,8 +10,8 @@ type Props = {
 
 export default function GameCard({ game }: Props) {
   return (
-    <Card borderRadius={10} overflow='hidden'>
-      <Image src={game.background_image} alt={game.name} height='200px' />
+    <Card>
+      <Image src={getCroppedImageUrl(game.background_image)} alt={game.name} />
       <CardBody>
         <Heading size='lg'>{game.name}</Heading>
 
