@@ -5,6 +5,7 @@ import NavBar from './components/ui/nav-bar';
 import PlatformFilter from './components/ui/platform-filter';
 import SortFilter from './components/ui/sort-filter';
 import SortDirectionFilter from './components/ui/sort-direction-filter';
+import GameHeading from './components/ui/game-heading';
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
         </Stack>
         <GridItem colSpan={{ base: 2, lg: 1 }}>
           <Stack spacing={5}>
+            <GameHeading />
             <HStack spacing={4}>
               <PlatformFilter />
               <SortFilter />
