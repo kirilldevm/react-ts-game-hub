@@ -16,7 +16,7 @@ function App() {
           lg: '1fr',
         }}
         rowGap={4}
-        columnGap={2}
+        columnGap={6}
       >
         <GridItem colSpan={2}>
           <NavBar />
