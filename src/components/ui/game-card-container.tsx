@@ -5,7 +5,7 @@ type Props = {
 };
 export default function GameCardContainer({ children }: Props) {
   return (
-    <Box minW='300px' maxW='400px' overflow={'hidden'} borderRadius={10}>
+    <Box minW='200px' maxW='auto' overflow={'hidden'} borderRadius={10}>
       {children}
     </Box>
   );

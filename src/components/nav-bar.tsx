@@ -4,7 +4,7 @@ import ColorModeSwitch from './ui/color-mode-switch';
 
 export default function NavBar() {
   return (
-    <HStack justifyContent={'space-between'} padding={'10px'}>
+    <HStack justifyContent={'space-between'}>
       <HStack className=''>
         <Image src={logo} boxSize={'60px'} />
         <Text>Game Hub</Text>
