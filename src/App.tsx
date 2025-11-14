@@ -1,6 +1,6 @@
 import { Box, Grid, GridItem, Stack } from '@chakra-ui/react';
-import NavBar from './components/nav-bar';
-import GameGrid from './components/game-grid';
+import NavBar from './components/ui/nav-bar';
+import GameGrid from './components/ui/game-grid';
 import GenreList from './components/ui/genre-list';
 
 function App() {

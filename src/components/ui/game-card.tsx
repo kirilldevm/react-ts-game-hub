@@ -1,8 +1,8 @@
+import { getCroppedImageUrl } from '@/services/img-url';
 import type { TGame } from '@/types';
 import { Card, CardBody, Heading, HStack, Image } from '@chakra-ui/react';
-import PlatformIconList from './platform-icon-list';
 import CriticScore from './critic-score';
-import { getCroppedImageUrl } from '@/services/img-url';
+import PlatformIconList from './platform-icon-list';
 
 type Props = {
   game: TGame;

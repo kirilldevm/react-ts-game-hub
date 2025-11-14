@@ -1,14 +1,14 @@
-import { useGenresQuery } from '@/hooks';
-import ErrorBox from './error-box';
+import { useGenresQuery } from '@/hooks'
+import { getCroppedImageUrl } from '@/services/img-url'
 import {
   HStack,
   Image,
   List,
   ListItem,
   SkeletonText,
-  Text,
-} from '@chakra-ui/react';
-import { getCroppedImageUrl } from '@/services/img-url';
+  Text
+} from '@chakra-ui/react'
+import ErrorBox from './error-box'
 
 export default function GenreList() {
   const { data: genres, error, isPending } = useGenresQuery();
@@ -16,7 +16,10 @@ export default function GenreList() {
   return (
     <>
       {error && <ErrorBox error={error.message} />}
-      {isPending && <SkeletonText />}
+      {isPending &&
+        Array.from({ length: 9 }).map((_, index) => (
+          <SkeletonText key={index} />
+        ))}
       <List spacing={2}>
         {genres?.results.map((genre) => (
           <ListItem key={genre.id}>

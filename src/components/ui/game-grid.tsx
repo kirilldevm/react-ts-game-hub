@@ -1,20 +1,25 @@
 import { useGamesQuery } from '@/hooks';
 import { SimpleGrid } from '@chakra-ui/react';
-import ErrorBox from './ui/error-box';
-import GameCard from './ui/game-card';
-import GameCardContainer from './ui/game-card-container';
-import GameCardSkeleton from './ui/game-card-skeleton';
+import ErrorBox from './error-box';
+import GameCard from './game-card';
+import GameCardContainer from './game-card-container';
+import GameCardSkeleton from './game-card-skeleton';
+import { useEffect } from 'react';
 
 export default function GameGrid() {
   const { data, error, isPending } = useGamesQuery();
+
+  useEffect(() => {
+    document.body.style.overflow = isPending ? 'hidden' : 'unset';
+  }, [isPending]);
 
   return (
     <div>
       {error && <ErrorBox error={error.message} />}
       {!error && (
-        <SimpleGrid columns={{ sm: 1, md: 2, lg: 3 }} spacing={5}>
+        <SimpleGrid columns={{ sm: 1, md: 2, lg: 3 }} spacing={3}>
           {isPending &&
-            Array.from({ length: 6 }).map((_, index) => (
+            Array.from({ length: 9 }).map((_, index) => (
               <GameCardContainer key={index}>
                 <GameCardSkeleton />
               </GameCardContainer>

@@ -1,6 +1,6 @@
 import { HStack, Image, Text } from '@chakra-ui/react';
-import logo from '../assets/logo.webp';
-import ColorModeSwitch from './ui/color-mode-switch';
+import logo from '@/assets/logo.webp';
+import ColorModeSwitch from './color-mode-switch';
 
 export default function NavBar() {
   return (
