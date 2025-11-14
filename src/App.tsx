@@ -5,7 +5,7 @@ import GenreList from './components/ui/genre-list';
 
 function App() {
   return (
-    <Box padding={4} paddingX={6} maxWidth={'1280px'} margin={'0 auto'}>
+    <Box padding={4} paddingX={6} maxWidth={'1920'} margin={'0 auto'}>
       <Grid
         templateColumns={{
           base: '1fr',
