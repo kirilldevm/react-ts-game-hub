@@ -8,9 +8,6 @@ export default function GameHeading() {
 
   const genre = searchParams.get('genres');
   const platformId = searchParams.get('platforms');
-  // const sort = searchParams.get('sort');
-  // const sortDirection = searchParams.get('sort_direction') || 'asc';
-  // const search = searchParams.get('search') || '';
 
   const platform =
     platformId && platforms?.results.find((p) => p.id === +platformId)?.name;

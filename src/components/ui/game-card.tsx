@@ -1,8 +1,9 @@
 import { getCroppedImageUrl } from '@/services/img-url';
 import type { TGame } from '@/types';
-import { Card, CardBody, Heading, HStack, Image } from '@chakra-ui/react';
+import { Card, CardBody, Flex, Heading, HStack, Image } from '@chakra-ui/react';
 import CriticScore from './critic-score';
 import PlatformIconList from './platform-icon-list';
+import Emoji from './emoji';
 
 type Props = {
   game: TGame;
@@ -17,7 +18,14 @@ export default function GameCard({ game }: Props) {
         maxHeight='250px'
       />
       <CardBody>
-        <Heading size='lg'>{game.name}</Heading>
+        <div>
+          <Heading size='lg' display={'inline-block'}>
+            {game.name}
+            <span>
+              <Emoji rating={game.rating_top} />
+            </span>
+          </Heading>
+        </div>
 
         <HStack justifyContent='space-between' alignItems={'center'}>
           {game.parent_platforms && (

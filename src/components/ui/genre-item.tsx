@@ -46,6 +46,7 @@ export default function GenreItem({ genre }: Props) {
           <Image
             src={getCroppedImageUrl(genre.image_background)}
             boxSize='32px'
+            objectFit='cover'
             borderRadius={8}
           />
           <Text fontSize='lg' textOverflow={'ellipsis'} overflow={'hidden'}>

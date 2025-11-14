@@ -1,5 +1,5 @@
 import { useGenresQuery } from '@/hooks';
-import { List, SkeletonText } from '@chakra-ui/react';
+import { Heading, List, SkeletonText } from '@chakra-ui/react';
 import ErrorBox from './error-box';
 import GenreItem from './genre-item';
 
@@ -8,6 +8,9 @@ export default function GenreList() {
 
   return (
     <>
+      <Heading as='h2' marginBottom={2} marginTop={2} fontWeight='bold'>
+        Genres
+      </Heading>
       {error && <ErrorBox error={error.message} />}
       {isPending &&
         Array.from({ length: 9 }).map((_, index) => (
