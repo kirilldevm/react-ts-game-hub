@@ -1,15 +1,18 @@
-import { HStack, Image, Text } from '@chakra-ui/react';
 import logo from '@/assets/logo.webp';
+import { GridItem, Image } from '@chakra-ui/react';
 import ColorModeSwitch from './color-mode-switch';
+import SearchInput from './search-input';
 
 export default function NavBar() {
   return (
-    <HStack justifyContent={'space-between'}>
-      <HStack className=''>
+    <>
+      <GridItem>
         <Image src={logo} boxSize={'60px'} />
-        <Text>Game Hub</Text>
-      </HStack>
-      <ColorModeSwitch />
-    </HStack>
+      </GridItem>
+      <GridItem alignItems={'center'} display={'flex'} gap={4}>
+        <SearchInput />
+        <ColorModeSwitch />
+      </GridItem>
+    </>
   );
 }

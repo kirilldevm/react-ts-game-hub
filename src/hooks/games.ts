@@ -11,11 +11,13 @@ export function useGamesQuery() {
   const platforms = searchParams.get('platforms');
   const sort = searchParams.get('sort');
   const sortDirection = searchParams.get('sort_direction') || 'asc';
+  const search = searchParams.get('search') || '';
 
   const query = {
     genres,
     platforms,
     ordering: `${sortDirection === 'asc' ? '' : '-'}${sort}`,
+    search,
   };
 
   return useQuery({

@@ -16,7 +16,7 @@ function App() {
     >
       <Grid
         templateColumns={{
-          base: '1fr',
+          base: 'auto 1fr',
           lg: '200px 1fr',
         }}
         templateRows={{
@@ -24,17 +24,16 @@ function App() {
           lg: '1fr',
         }}
         rowGap={4}
-        columnGap={{ base: 0, lg: 4 }}
+        columnGap={{ base: 3, lg: 6 }}
       >
-        <GridItem colSpan={2}>
-          <NavBar />
-        </GridItem>
+        <NavBar />
+
         <Stack hideBelow={'lg'}>
           <GridItem>
             <GenreList />
           </GridItem>
         </Stack>
-        <GridItem>
+        <GridItem colSpan={{ base: 2, lg: 1 }}>
           <Stack spacing={5}>
             <HStack spacing={4}>
               <PlatformFilter />

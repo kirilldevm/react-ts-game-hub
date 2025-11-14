@@ -8,7 +8,6 @@ import { useEffect } from 'react';
 
 export default function GameGrid() {
   const { data, error, isPending } = useGamesQuery();
-  console.log(data);
 
   useEffect(() => {
     document.body.style.overflow = isPending ? 'hidden' : 'unset';
@@ -18,7 +17,7 @@ export default function GameGrid() {
     <div>
       {error && <ErrorBox error={error.message} />}
       {!error && (
-        <SimpleGrid columns={{ sm: 1, lg: 2, xl: 3, '2xl': 4 }} spacing={3}>
+        <SimpleGrid columns={{ base: 1, sm: 2, xl: 4 }} spacing={3}>
           {isPending &&
             Array.from({ length: 12 }).map((_, index) => (
               <GameCardContainer key={index}>
