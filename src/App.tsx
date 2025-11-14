@@ -2,10 +2,16 @@ import { Box, Grid, GridItem, Stack } from '@chakra-ui/react';
 import NavBar from './components/ui/nav-bar';
 import GameGrid from './components/ui/game-grid';
 import GenreList from './components/ui/genre-list';
+import PlatformFilter from './components/ui/platform-filter';
 
 function App() {
   return (
-    <Box padding={4} paddingX={6} maxWidth={'1920'} margin={'0 auto'}>
+    <Box
+      padding={4}
+      paddingX={{ base: 2, lg: 6 }}
+      maxWidth={'1920'}
+      margin={'0 auto'}
+    >
       <Grid
         templateColumns={{
           base: '1fr',
@@ -16,7 +22,7 @@ function App() {
           lg: '1fr',
         }}
         rowGap={4}
-        columnGap={6}
+        columnGap={{ base: 0, lg: 4 }}
       >
         <GridItem colSpan={2}>
           <NavBar />
@@ -27,7 +33,10 @@ function App() {
           </GridItem>
         </Stack>
         <GridItem>
-          <GameGrid />
+          <Stack spacing={4}>
+            <PlatformFilter />
+            <GameGrid />
+          </Stack>
         </GridItem>
       </Grid>
     </Box>

@@ -11,9 +11,11 @@ export default function GameGrid() {
   const [searchParams] = useSearchParams();
 
   const genres = searchParams.get('genres');
+  const platforms = searchParams.get('platforms');
 
   const { data, error, isPending } = useGamesQuery({
     genres,
+    platforms,
   });
 
   useEffect(() => {
@@ -24,9 +26,9 @@ export default function GameGrid() {
     <div>
       {error && <ErrorBox error={error.message} />}
       {!error && (
-        <SimpleGrid columns={{ sm: 1, md: 2, lg: 3 }} spacing={3}>
+        <SimpleGrid columns={{ sm: 1, lg: 2, xl: 3, '2xl': 4 }} spacing={3}>
           {isPending &&
-            Array.from({ length: 9 }).map((_, index) => (
+            Array.from({ length: 12 }).map((_, index) => (
               <GameCardContainer key={index}>
                 <GameCardSkeleton />
               </GameCardContainer>

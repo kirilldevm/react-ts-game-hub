@@ -1,3 +1,5 @@
+import type { TPlatform } from './platforms';
+
 export type TGame = {
   id: number;
   name: string;
@@ -8,12 +10,6 @@ export type TGame = {
   rating_top: number;
   genres: { name: string }[];
   parent_platforms: { platform: TPlatform }[];
-};
-
-export type TPlatform = {
-  id: number;
-  name: string;
-  slug: string;
 };
 
 export type TFetchGames = {
