@@ -5,9 +5,16 @@ import GameCard from './game-card';
 import GameCardContainer from './game-card-container';
 import GameCardSkeleton from './game-card-skeleton';
 import { useEffect } from 'react';
+import { useSearchParams } from 'react-router';
 
 export default function GameGrid() {
-  const { data, error, isPending } = useGamesQuery();
+  const [searchParams] = useSearchParams();
+
+  const genres = searchParams.get('genres');
+
+  const { data, error, isPending } = useGamesQuery({
+    genres,
+  });
 
   useEffect(() => {
     document.body.style.overflow = isPending ? 'hidden' : 'unset';
