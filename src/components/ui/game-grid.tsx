@@ -5,18 +5,10 @@ import GameCard from './game-card';
 import GameCardContainer from './game-card-container';
 import GameCardSkeleton from './game-card-skeleton';
 import { useEffect } from 'react';
-import { useSearchParams } from 'react-router';
 
 export default function GameGrid() {
-  const [searchParams] = useSearchParams();
-
-  const genres = searchParams.get('genres');
-  const platforms = searchParams.get('platforms');
-
-  const { data, error, isPending } = useGamesQuery({
-    genres,
-    platforms,
-  });
+  const { data, error, isPending } = useGamesQuery();
+  console.log(data);
 
   useEffect(() => {
     document.body.style.overflow = isPending ? 'hidden' : 'unset';
@@ -35,7 +27,7 @@ export default function GameGrid() {
             ))}
           {!isPending &&
             !error &&
-            data?.results.map((game) => (
+            data?.results?.map((game) => (
               <GameCardContainer key={game.id}>
                 <GameCard game={game} />
               </GameCardContainer>

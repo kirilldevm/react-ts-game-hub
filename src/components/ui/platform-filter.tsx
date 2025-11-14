@@ -14,8 +14,7 @@ export default function PlatformFilter() {
   function handleChange(id: number) {
     if (id === 0) {
       searchParams.delete('platforms');
-    }
-    if (id === +platformId) {
+    } else if (id === +platformId) {
       searchParams.delete('platforms');
     } else {
       searchParams.set('platforms', id + '');
