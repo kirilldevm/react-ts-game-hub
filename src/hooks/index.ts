@@ -1,3 +1,3 @@
-export * from './games.ts';
-export * from './genres.ts';
-export * from './platforms.ts';
+export * from './use-games.ts';
+export * from './use-genres.ts';
+export * from './use-platforms.ts';

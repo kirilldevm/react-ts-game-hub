@@ -11,6 +11,8 @@ export default function GameGrid() {
 
   const games = data?.results || [];
 
+  console.log(games);
+
   useEffect(() => {
     document.body.style.overflow = isPending ? 'hidden' : 'unset';
   }, [isPending]);

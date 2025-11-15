@@ -1,11 +1,7 @@
-import { Box, Grid, GridItem, HStack, Stack } from '@chakra-ui/react';
-import GameGrid from './components/ui/game-grid';
-import GenreList from './components/ui/genre-list';
-import NavBar from './components/ui/nav-bar';
-import PlatformFilter from './components/ui/platform-filter';
-import SortFilter from './components/ui/sort-filter';
-import SortDirectionFilter from './components/ui/sort-direction-filter';
-import GameHeading from './components/ui/game-heading';
+import { Box, Grid } from '@chakra-ui/react';
+import GameBox from './components/game-box';
+import GenreList from './components/genre-list';
+import NavBar from './components/nav-bar';
 
 function App() {
   return (
@@ -29,22 +25,9 @@ function App() {
       >
         <NavBar />
 
-        <Stack hideBelow={'lg'}>
-          <GridItem>
-            <GenreList />
-          </GridItem>
-        </Stack>
-        <GridItem colSpan={{ base: 2, lg: 1 }}>
-          <Stack spacing={5}>
-            <GameHeading />
-            <HStack spacing={4}>
-              <PlatformFilter />
-              <SortFilter />
-              <SortDirectionFilter />
-            </HStack>
-            <GameGrid />
-          </Stack>
-        </GridItem>
+        <GenreList />
+
+        <GameBox />
       </Grid>
     </Box>
   );

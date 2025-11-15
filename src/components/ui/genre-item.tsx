@@ -26,6 +26,7 @@ export default function GenreItem({ genre }: Props) {
     <ListItem key={genre.id} display={'flex'}>
       <Button
         onClick={() => handleChooseGenre(genre.slug)}
+        height={'100%'}
         variant='unstyled'
         borderRadius={'8px'}
         padding={1}
@@ -49,7 +50,12 @@ export default function GenreItem({ genre }: Props) {
             objectFit='cover'
             borderRadius={8}
           />
-          <Text fontSize='lg' textOverflow={'ellipsis'} overflow={'hidden'}>
+          <Text
+            fontSize='lg'
+            textOverflow={'overflow'}
+            whiteSpace={'break-spaces'}
+            textAlign={'start'}
+          >
             {genre.name}
           </Text>
         </HStack>

@@ -25,8 +25,7 @@ export default function SortFilter() {
     <Menu>
       <MenuButton as={Button} rightIcon={<FaChevronDown />}>
         Sort by:{' '}
-        {sortOrders.find((s) => s.value === sortOrder)?.label ||
-          'Sort by: Relevant'}
+        {sortOrders.find((s) => s.value === sortOrder)?.label || 'Sort by:'}
       </MenuButton>
       <MenuList>
         {sortOrders.map((sortOrder) => (
@@ -34,7 +33,7 @@ export default function SortFilter() {
             key={sortOrder.value}
             onClick={() => handleSortOrderChange(sortOrder.value)}
           >
-            Sort by: {sortOrder.label}
+            {sortOrder.label}
           </MenuItem>
         ))}
       </MenuList>

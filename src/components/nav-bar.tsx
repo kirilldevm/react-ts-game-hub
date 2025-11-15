@@ -1,7 +1,7 @@
-import logo from '@/assets/logo.webp';
+import logo from '/logo.webp';
 import { GridItem, Image } from '@chakra-ui/react';
-import ColorModeSwitch from './color-mode-switch';
-import SearchInput from './search-input';
+import ColorModeSwitch from './ui/color-mode-switch';
+import SearchInput from './ui/search-input';
 
 export default function NavBar() {
   return (

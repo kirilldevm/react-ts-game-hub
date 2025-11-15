@@ -6,7 +6,6 @@ import { Outlet } from 'react-router';
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnWindowFocus: false,
       staleTime: 0,
     },
   },
