@@ -9,30 +9,28 @@ import { useEffect } from 'react';
 export default function GameGrid() {
   const { data, error, isPending } = useGamesQuery();
 
+  const games = data?.results || [];
+
   useEffect(() => {
     document.body.style.overflow = isPending ? 'hidden' : 'unset';
   }, [isPending]);
 
+  if (error) return <ErrorBox error={error.message} />;
+
   return (
-    <div>
-      {error && <ErrorBox error={error.message} />}
-      {!error && (
-        <SimpleGrid columns={{ base: 1, sm: 2, xl: 4 }} spacing={3}>
-          {isPending &&
-            Array.from({ length: 12 }).map((_, index) => (
-              <GameCardContainer key={index}>
-                <GameCardSkeleton />
-              </GameCardContainer>
-            ))}
-          {!isPending &&
-            !error &&
-            data?.results?.map((game) => (
-              <GameCardContainer key={game.id}>
-                <GameCard game={game} />
-              </GameCardContainer>
-            ))}
-        </SimpleGrid>
-      )}
-    </div>
+    <SimpleGrid columns={{ base: 1, sm: 2, xl: 4 }} spacing={3}>
+      {isPending &&
+        Array.from({ length: 12 }).map((_, index) => (
+          <GameCardContainer key={index}>
+            <GameCardSkeleton />
+          </GameCardContainer>
+        ))}
+      {!isPending &&
+        games.map((game) => (
+          <GameCardContainer key={game.id}>
+            <GameCard game={game} />
+          </GameCardContainer>
+        ))}
+    </SimpleGrid>
   );
 }
