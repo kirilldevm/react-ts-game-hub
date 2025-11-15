@@ -2,7 +2,7 @@ import { API } from '@/configs/api.config';
 import { CACHE_KEYS } from '@/configs/cache-keys.config';
 import { api } from '@/services/api';
 import type { TFetchGames } from '@/types';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 
@@ -25,12 +25,15 @@ export function useGamesQuery() {
     [genres, platforms, sort, sortDirection, search]
   );
 
-  return useQuery({
+  return useInfiniteQuery<TFetchGames>({
     queryKey: [CACHE_KEYS.GAMES, query],
-    queryFn: () =>
+    queryFn: ({ pageParam = 1 }) =>
       api
-        .get<TFetchGames>(API.GAMES, { params: query })
+        .get<TFetchGames>(API.GAMES, { params: { page: pageParam, ...query } })
         .then((res) => res.data),
-    // keepPreviousData: true,
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, allPages) => {
+      return lastPage.next ? allPages.length + 1 : undefined;
+    },
   });
 }

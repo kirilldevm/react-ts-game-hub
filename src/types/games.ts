@@ -14,5 +14,6 @@ export type TGame = {
 
 export type TFetchGames = {
   count: number;
+  next: string | null;
   results: TGame[];
 };
