@@ -3,8 +3,3 @@ export type TPlatform = {
   name: string;
   slug: string;
 };
-
-export type TFetchPlatforms = {
-  count: number;
-  results: TPlatform[];
-};

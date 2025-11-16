@@ -1,3 +1,4 @@
+import { useGameQueries } from '@/store';
 import { Button, Menu, MenuButton, MenuItem, MenuList } from '@chakra-ui/react';
 import { FaChevronDown } from 'react-icons/fa';
 import { useSearchParams } from 'react-router';
@@ -13,10 +14,15 @@ const sortOrders = [
 
 export default function SortFilter() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const {
+    gameQuery: { sort },
+    setSort,
+  } = useGameQueries();
 
-  const sortOrder = searchParams.get('sort') || '';
+  const sortOrder = sort || searchParams.get('sort') || '';
 
   function handleSortOrderChange(value: string) {
+    setSort(value);
     searchParams.set('sort', value);
     setSearchParams(searchParams);
   }

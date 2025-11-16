@@ -11,9 +11,3 @@ export type TGame = {
   genres: { name: string }[];
   parent_platforms: { platform: TPlatform }[];
 };
-
-export type TFetchGames = {
-  count: number;
-  next: string | null;
-  results: TGame[];
-};

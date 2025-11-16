@@ -1,4 +1,5 @@
 import { getCroppedImageUrl } from '@/services/img-url';
+import { useGameQueries } from '@/store';
 import type { TGenre } from '@/types';
 import { Button, HStack, Image, ListItem, Text } from '@chakra-ui/react';
 import { useSearchParams } from 'react-router';
@@ -8,14 +9,20 @@ type Props = {
 };
 export default function GenreItem({ genre }: Props) {
   const [searchParams, setSearchParams] = useSearchParams();
+  const {
+    gameQuery: { genre: selectedGenre },
+    setGenre,
+  } = useGameQueries();
 
-  const genreSearch = searchParams.get('genres') || '';
+  const genreSearch = selectedGenre || searchParams.get('genres') || '';
 
   function handleChooseGenre(genreSlug: string) {
     if (genreSearch === genreSlug) {
       searchParams.delete('genres');
+      setGenre('');
     } else {
       searchParams.set('genres', genreSlug);
+      setGenre(genreSlug);
     }
     setSearchParams(searchParams);
   }

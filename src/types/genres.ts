@@ -5,8 +5,3 @@ export type TGenre = {
   games_count: number;
   image_background: string;
 };
-
-export type TFetchGenres = {
-  count: number;
-  results: TGenre[];
-};

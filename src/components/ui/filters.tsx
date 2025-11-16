@@ -3,12 +3,16 @@ import PlatformFilter from './platform-filter';
 import SortDirectionFilter from './sort-direction-filter';
 import SortFilter from './sort-filter';
 import { useSearchParams } from 'react-router';
+import { useGameQueries } from '@/store';
 
 export default function Filters() {
   const [searchPArams] = useSearchParams();
+  const {
+    gameQuery: { genre, platform },
+  } = useGameQueries();
 
-  const genresFilter = searchPArams.get('genres');
-  const searchFilter = searchPArams.get('search');
+  const genresFilter = genre || searchPArams.get('genres');
+  const searchFilter = platform || searchPArams.get('search');
 
   const filters = [genresFilter, searchFilter].filter((v) => Boolean(v)).length;
   return (

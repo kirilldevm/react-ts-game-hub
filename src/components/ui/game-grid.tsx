@@ -1,22 +1,20 @@
 import { useGamesQuery } from '@/hooks';
-import { Button, SimpleGrid } from '@chakra-ui/react';
+import { Flex, SimpleGrid, Spinner } from '@chakra-ui/react';
+import { useEffect, useMemo } from 'react';
+import InfiniteScroll from 'react-infinite-scroll-component';
 import ErrorBox from './error-box';
 import GameCard from './game-card';
 import GameCardContainer from './game-card-container';
 import GameCardSkeleton from './game-card-skeleton';
-import { useEffect } from 'react';
 
 export default function GameGrid() {
-  const {
-    data,
-    error,
-    isPending,
-    isFetchingNextPage,
-    fetchNextPage,
-    hasNextPage,
-  } = useGamesQuery();
+  const { data, error, isPending, fetchNextPage, hasNextPage } =
+    useGamesQuery();
 
-  const games = data?.pages.flatMap((page) => page.results) || [];
+  const games = useMemo(
+    () => data?.pages.flatMap((page) => page.results) || [],
+    [data]
+  );
 
   useEffect(() => {
     document.body.style.overflow = isPending ? 'hidden' : 'unset';
@@ -24,8 +22,19 @@ export default function GameGrid() {
 
   if (error) return <ErrorBox error={error.message} />;
 
+  const fetchedGamesCount = games?.length || 0;
+
   return (
-    <>
+    <InfiniteScroll
+      dataLength={fetchedGamesCount}
+      hasMore={hasNextPage}
+      next={fetchNextPage}
+      loader={
+        <Flex justifyContent={'center'} p={6}>
+          <Spinner />
+        </Flex>
+      }
+    >
       <SimpleGrid columns={{ base: 1, sm: 2, xl: 4 }} spacing={3}>
         {isPending &&
           Array.from({ length: 12 }).map((_, index) => (
@@ -40,12 +49,6 @@ export default function GameGrid() {
             </GameCardContainer>
           ))}
       </SimpleGrid>
-
-      {hasNextPage && (
-        <Button onClick={() => fetchNextPage()} isLoading={isFetchingNextPage}>
-          {isFetchingNextPage ? 'Loading more...' : 'Load More'}
-        </Button>
-      )}
-    </>
+    </InfiniteScroll>
   );
 }
