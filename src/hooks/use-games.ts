@@ -10,22 +10,14 @@ import { useGameQueries } from '@/store';
 
 export function useGamesQuery() {
   const [searchParams] = useSearchParams();
-  const {
-    gameQuery: {
-      search: globalSearch,
-      genre,
-      platform,
-      sort: globalSort,
-      sort_direction,
-    },
-  } = useGameQueries();
+  const gameQuery = useGameQueries((state) => state.gameQuery);
 
-  const genres = genre || searchParams.get('genres');
-  const platforms = platform || searchParams.get('platforms');
-  const sort = globalSort || searchParams.get('sort');
+  const genres = gameQuery.genre || searchParams.get('genres');
+  const platforms = gameQuery.platform || searchParams.get('platforms');
+  const sort = gameQuery.sort || searchParams.get('sort');
   const sortDirection =
-    sort_direction || searchParams.get('sort_direction') || 'asc';
-  const search = globalSearch || searchParams.get('search') || '';
+    gameQuery.sort_direction || searchParams.get('sort_direction') || 'asc';
+  const search = gameQuery.search || searchParams.get('search') || '';
 
   const query = useMemo(
     () => ({
@@ -39,7 +31,7 @@ export function useGamesQuery() {
 
   return useInfiniteQuery<TFetchData<TGame>>({
     queryKey: [CACHE_KEYS.GAMES, query],
-    queryFn: ({ pageParam = 1 }) =>
+    queryFn: ({ pageParam }) =>
       api
         .get<TFetchData<TGame>>(API.GAMES, {
           params: { page: pageParam, ...query },

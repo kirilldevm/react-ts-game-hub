@@ -1,23 +1,30 @@
-import theme from '@/theme';
-import { ChakraProvider, ColorModeScript } from '@chakra-ui/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import NavBar from '@/components/nav-bar';
+import { Box, Grid } from '@chakra-ui/react';
 import { Outlet } from 'react-router';
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 0,
-    },
-  },
-});
 
 export default function AppLayout() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <ChakraProvider theme={theme}>
-        <ColorModeScript initialColorMode={theme.config.initialColorMode} />
+    <Box
+      padding={4}
+      paddingX={{ base: 2, lg: 6 }}
+      maxWidth={'1920'}
+      margin={'0 auto'}
+    >
+      <Grid
+        templateColumns={{
+          base: 'auto 1fr',
+          lg: '200px 1fr',
+        }}
+        templateRows={{
+          base: 'auto auto 1fr',
+          lg: '1fr',
+        }}
+        rowGap={4}
+        columnGap={{ base: 3, lg: 6 }}
+      >
+        <NavBar />
         <Outlet />
-      </ChakraProvider>
-    </QueryClientProvider>
+      </Grid>
+    </Box>
   );
 }
