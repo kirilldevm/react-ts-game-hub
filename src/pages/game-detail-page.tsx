@@ -1,5 +1,6 @@
+import ExpandableText from '@/components/ui/expandable-text';
 import { useGameQuery } from '@/hooks';
-import { Flex, Heading, Spinner, Text } from '@chakra-ui/react';
+import { Flex, Heading, Spinner } from '@chakra-ui/react';
 import { useParams } from 'react-router';
 
 export default function GameDetailPage() {
@@ -19,7 +20,7 @@ export default function GameDetailPage() {
   return (
     <>
       <Heading as='h1'>{game.name}</Heading>
-      <Text>{game.description_raw}</Text>
+      <ExpandableText>{game.description_raw}</ExpandableText>
     </>
   );
 }
