@@ -4,6 +4,8 @@ import { Card, CardBody, Heading, HStack, Image } from '@chakra-ui/react';
 import CriticScore from './critic-score';
 import Emoji from './emoji';
 import PlatformIconList from './platform-icon-list';
+import { Link } from 'react-router';
+import { API } from '@/configs';
 
 type Props = {
   game: TGame;
@@ -19,11 +21,17 @@ export default function GameCard({ game }: Props) {
       />
       <CardBody>
         <div>
-          <Heading size='lg' display={'inline-block'}>
-            {game.name}
-            <span>
-              <Emoji rating={game.rating_top} />
-            </span>
+          <Heading
+            size='lg'
+            display={'inline-block'}
+            _hover={{ textDecoration: 'underline' }}
+          >
+            <Link to={`${API.GAMES}/${game.slug}`}>
+              {game.name}
+              <span>
+                <Emoji rating={game.rating_top} />
+              </span>
+            </Link>
           </Heading>
         </div>
 

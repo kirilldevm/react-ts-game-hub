@@ -6,6 +6,8 @@ export type TGame = {
   released: string;
   background_image: string;
   metacritic: number;
+  description_raw: string;
+  slug: string;
   rating: number;
   rating_top: number;
   genres: { name: string }[];

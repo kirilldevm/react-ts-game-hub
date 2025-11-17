@@ -1,8 +1,25 @@
-import { GridItem } from '@chakra-ui/react';
+import { useGameQuery } from '@/hooks';
+import { Flex, Heading, Spinner, Text } from '@chakra-ui/react';
 import { useParams } from 'react-router';
 
 export default function GameDetailPage() {
-  const { id } = useParams();
+  const { slug } = useParams();
 
-  return <GridItem colSpan={2}>Game Page {id}</GridItem>;
+  const { data: game, isPending, error } = useGameQuery(slug!);
+
+  if (isPending)
+    return (
+      <Flex height={'100%'} justifyContent={'center'} alignItems={'center'}>
+        <Spinner />
+      </Flex>
+    );
+
+  if (error || !game) throw error;
+
+  return (
+    <>
+      <Heading as='h1'>{game.name}</Heading>
+      <Text>{game.description_raw}</Text>
+    </>
+  );
 }

@@ -16,7 +16,7 @@ export default function ErrorPage() {
       <Text fontSize='xl' fontWeight={'semibold'}>
         {isRouteErrorResponse(error)
           ? 'This page does not exist'
-          : 'Something went wrong'}
+          : 'Something went wrong: ' + error}
       </Text>
       <Button onClick={() => navigate('/', { replace: true })}>Go Home</Button>
     </Flex>

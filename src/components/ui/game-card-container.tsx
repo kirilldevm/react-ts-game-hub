@@ -8,6 +8,7 @@ export default function GameCardContainer({ children }: Props) {
     <Box
       width='100%'
       overflow={'hidden'}
+      _hover={{ transform: 'scale(1.03)', transition: 'all 0.2s ease-in-out' }}
       borderRadius={10}
       display='flex'
       shadow={'md'}
