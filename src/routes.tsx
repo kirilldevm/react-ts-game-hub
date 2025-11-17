@@ -3,10 +3,11 @@ import AppLayout from './layouts/app-layout';
 import GameDetailPage from './pages/game-detail-page';
 import HomePage from './pages/home-page';
 import ErrorPage from './pages/error-page';
+import { PAGES } from './configs';
 
 export const router = createBrowserRouter([
   {
-    path: '/',
+    path: PAGES.HOME,
     element: <AppLayout />,
     errorElement: <ErrorPage />,
     children: [
@@ -15,7 +16,7 @@ export const router = createBrowserRouter([
         element: <HomePage />,
       },
       {
-        path: 'games/:slug',
+        path: PAGES.GAMEDETAIL,
         element: <GameDetailPage />,
       },
     ],

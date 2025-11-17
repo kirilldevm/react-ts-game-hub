@@ -2,10 +2,11 @@ import { useGameQueries } from '@/store';
 import { Input, InputGroup, InputLeftElement } from '@chakra-ui/react';
 import { useRef, useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 
 export default function SearchInput() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const {
     gameQuery: { search: globalSearch },
     setSearch: setSearchQuery,
@@ -18,6 +19,7 @@ export default function SearchInput() {
   function handleSearch() {
     const value = ref.current?.value || '';
     setSearchQuery(value);
+    navigate('/');
     searchParams.set('search', value);
     setSearchParams(searchParams);
     ref.current?.blur();

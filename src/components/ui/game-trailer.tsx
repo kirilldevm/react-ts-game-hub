@@ -1,11 +1,10 @@
-import { useGameTrailersQuery } from '@/hooks/use-game-trailers';
+import { useGameTrailersQuery } from '@/hooks';
 
 type Props = {
   gameId: number;
 };
 export default function GameTrailer({ gameId }: Props) {
   const { data: trailers, isPending, error } = useGameTrailersQuery(gameId);
-  console.log(trailers);
 
   if (isPending) return null;
   if (error) throw error;
